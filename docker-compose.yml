@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MODE=DEV
+      - API_KEY=dev-key
+      - DATABASE_URL=postgresql+psycopg://postgres:postgres@postgres:5432/app_db
+    depends_on:
+      - postgres
+volumes:
+  postgres_data:
